@@ -1,0 +1,50 @@
+name: MDH Daily Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without writing Airtable records"
+        required: false
+        default: "true"
+  schedule:
+    - cron: "0 12 * * *"
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run hosted pipeline
+        env:
+          AIRTABLE_PAT: ${{ secrets.AIRTABLE_PAT }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          MLS_SOURCE_CSV_URL: ${{ secrets.MLS_SOURCE_CSV_URL }}
+          MLS_SOURCE_CSV_PATH: data/inbox/latest_mls.csv
+        run: |
+          DRY="${{ github.event.inputs.dry_run }}"
+          if [ -z "$DRY" ]; then DRY="false"; fi
+          if [ "$DRY" = "true" ]; then
+            python scripts/run_hosted_pipeline.py --dry-run
+          else
+            python scripts/run_hosted_pipeline.py
+          fi
+
+      - name: Upload screening artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chicago-screen-results
+          path: data/inbox/chicago_screen_results.csv
+          if-no-files-found: warn

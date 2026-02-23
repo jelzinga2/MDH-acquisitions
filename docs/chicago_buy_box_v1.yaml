@@ -1,0 +1,43 @@
+market: chicago
+version: 2026-02-v1
+buy_box:
+  property_types:
+    - 2-4 unit
+    - 5-49 unit walk-up
+  neighborhoods:
+    - Bronzeville
+    - South Loop (select)
+    - Hyde Park fringe (select)
+  min_units: 4
+  max_units: 49
+  list_price_min: 300000
+  list_price_max: 8000000
+  max_price_per_unit: 260000
+  preferred_meters:
+    - individually_metered
+    - mixed
+  disallowed_flags:
+    - severe_deferred_maintenance
+    - major_structural_unknown
+    - environmental_red_flag
+underwriting_defaults:
+  target_unlevered_yield: 0.075
+  minimum_unlevered_yield: 0.07
+  closing_cost_pct: 0.01
+  vacancy_pct: 0.04
+  concessions_pct: 0.001
+  bad_debt_pct: 0.015
+  other_income_pct: 0.025
+  parking_monthly_per_spot: 100
+  property_tax_pct: 0.016
+  insurance_pct: 0.003
+  pm_pct: 0.05
+  repairs_maint_pct: 0.035
+  turnover_rate: 0.30
+  turn_expense_per_unit: 2500
+  leasing_fee_months_as_is: 1.5
+  leasing_fee_months_stabilized: 0.5
+  capex_reserve_pct_stabilized: 0.02
+  debt_ltc: 0.60
+  debt_rate: 0.065
+  amort_years: 30
